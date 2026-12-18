@@ -1,6 +1,36 @@
+-- Neovim 0.13 removed the BufModifiedSet event, but harpoon v1 (unmaintained)
+-- still registers `autocmd BufModifiedSet <buffer=N> set nomodified` when it
+-- opens its menu, which throws E216. Swap that one command for buffer-local
+-- autocmds that keep the menu unmodified (OptionSet doesn't fire when an edit
+-- sets 'modified', so it can't stand in here).
+local function without_bufmodifiedset(fn)
+  return function(...)
+    local cmd = vim.cmd
+    vim.cmd = function(c)
+      local buf = type(c) == "string" and tonumber(c:match("^autocmd BufModifiedSet <buffer=(%d+)>"))
+      if not buf then
+        return cmd(c)
+      end
+      vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
+        buffer = buf,
+        callback = function()
+          vim.bo[buf].modified = false
+        end,
+      })
+    end
+    local ok, err = pcall(fn, ...)
+    vim.cmd = cmd
+    if not ok then
+      error(err, 0)
+    end
+  end
+end
+
 local config = function()
   local mark = require("harpoon.mark")
   local ui = require("harpoon.ui")
+
+  ui.toggle_quick_menu = without_bufmodifiedset(ui.toggle_quick_menu)
 
   vim.keymap.set("n", "<leader>ha", mark.add_file)
   vim.keymap.set("n", "<leader>hh", ui.toggle_quick_menu)
