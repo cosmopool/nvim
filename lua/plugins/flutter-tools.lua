@@ -33,12 +33,8 @@ local setup = {
     enabled = true,
   },
   lsp = {
-    color = {
-      enabled = true,
-      background = true,
-      virtual_text = true,
-      virtual_text_str = "■",
-    },
+    -- Document colors come from Neovim itself (vim.lsp.document_color, on by
+    -- default since 0.12); flutter-tools' own `color` option is deprecated.
     settings = {
       showTodos = true,
       renameFilesWithClasses = "always",
