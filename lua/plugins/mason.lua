@@ -18,7 +18,9 @@ local function mason_lspconfig()
       -- "sourcekit",
     },
     -- v2 enables every installed server by default; keep the Node ones off.
-    automatic_enable = { exclude = requires_node },
+    -- stylua is a formatter here; this lspconfig has no `stylua` server config.
+    -- vls needs the V toolchain, which isn't installed.
+    automatic_enable = { exclude = vim.list_extend({ "stylua", "vls" }, requires_node) },
     handlers = {
       -- this first function is the "default handler"
       -- it applies to every language server without a "custom handler"
