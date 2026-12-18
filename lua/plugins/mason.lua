@@ -3,7 +3,9 @@
 local requires_node = { "bashls", "jsonls", "pyright", "sqlls", "yamlls" }
 
 local function mason_lspconfig()
-  local blink_capabilities = require("blink.cmp").get_lsp_capabilities()
+  -- Completion capabilities for every server (mason-lspconfig v2 enables
+  -- servers through vim.lsp.enable, so `handlers` no longer run).
+  vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 
   require('mason-lspconfig').setup({
     ensure_installed = {
@@ -21,13 +23,6 @@ local function mason_lspconfig()
     -- stylua is a formatter here; this lspconfig has no `stylua` server config.
     -- vls needs the V toolchain, which isn't installed.
     automatic_enable = { exclude = vim.list_extend({ "stylua", "vls" }, requires_node) },
-    handlers = {
-      -- this first function is the "default handler"
-      -- it applies to every language server without a "custom handler"
-      function(server_name)
-        require('lspconfig')[server_name].setup({ capabilities = blink_capabilities })
-      end,
-    }
   })
 end
 
