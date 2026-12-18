@@ -1,3 +1,7 @@
+-- Servers that need Node.js at runtime (installed from npm). There's no Node on
+-- this system, so never install or start them.
+local requires_node = { "bashls", "jsonls", "pyright", "sqlls", "yamlls" }
+
 local function mason_lspconfig()
   local blink_capabilities = require("blink.cmp").get_lsp_capabilities()
 
@@ -6,18 +10,15 @@ local function mason_lspconfig()
       "lua_ls",
       "zk",
       "zls",
-      "sqlls",
-      "jsonls",
       "clangd",
       "cmake",
-      "yamlls",
       --"omnisharp-mono",
-      "pyright",
       "gopls",
-      "bashls",
       "rust_analyzer",
       -- "sourcekit",
     },
+    -- v2 enables every installed server by default; keep the Node ones off.
+    automatic_enable = { exclude = requires_node },
     handlers = {
       -- this first function is the "default handler"
       -- it applies to every language server without a "custom handler"
