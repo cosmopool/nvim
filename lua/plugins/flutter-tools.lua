@@ -48,7 +48,7 @@ local setup = {
 return {
   {
     "akinsho/flutter-tools.nvim",
-    tag = "v2.2.0",
+    tag = "v3.2.0",
     ft = "dart",
     dependencies = {
       "nvim-lua/plenary.nvim",

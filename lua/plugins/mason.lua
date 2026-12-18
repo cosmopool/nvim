@@ -34,7 +34,7 @@ end
 return {
   {
     "mason-org/mason.nvim",
-    tag = "v2.2.1",
+    tag = "v2.3.1",
     opts = { PATH = "append" },
     config = function()
       require("mason").setup({
@@ -50,7 +50,7 @@ return {
   },
   {
     "mason-org/mason-lspconfig.nvim",
-    tag = "v2.1.0",
+    tag = "v2.3.0",
     config = mason_lspconfig,
   },
 }

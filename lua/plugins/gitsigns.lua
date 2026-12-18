@@ -27,7 +27,7 @@ end
 
 return {
   "lewis6991/gitsigns.nvim",
-  tag = "v2.0.0",
+  tag = "v2.1.0",
   enabled = vim.fn.executable "git" == 1,
   config = config,
   opts = {

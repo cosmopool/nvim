@@ -28,7 +28,7 @@ local config = {
 
 return {
   "shortcuts/no-neck-pain.nvim",
-  tag = "v2.5.3",
+  tag = "v3.0.8",
   config = function()
     require("no-neck-pain").setup(config)
 

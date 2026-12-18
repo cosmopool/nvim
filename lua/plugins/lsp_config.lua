@@ -34,7 +34,7 @@ end
 
 return {
   "neovim/nvim-lspconfig",
-  tag = "v2.3.0",
+  tag = "v2.14.0",
   event = { "BufReadPost", "BufNewFile" },
   dependencies = { "saghen/blink.cmp" },
   config = config,
