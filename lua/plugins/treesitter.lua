@@ -16,6 +16,7 @@ local ensure_installed = {
   "markdown_inline",
   "markdown",
   "zig",
+  "odin",
   "hyprlang",
 }
 
