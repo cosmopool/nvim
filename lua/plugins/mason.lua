@@ -17,6 +17,7 @@ local function mason_lspconfig()
       --"omnisharp-mono",
       "gopls",
       "rust_analyzer",
+      "ols",
       -- "sourcekit",
     },
     -- v2 enables every installed server by default; keep the Node ones off.
