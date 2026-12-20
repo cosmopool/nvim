@@ -100,3 +100,40 @@ dap.configurations.c = {
     runInTerminal = false,
   }
 }
+
+-- odin: debug-build the current file's package into ./build, then launch it
+local function odin_build(mode, suffix)
+  return function()
+    local pkg = vim.fn.expand("%:p:h")
+    local dir = vim.fn.getcwd() .. "/build"
+    local out = dir .. "/" .. vim.fn.fnamemodify(pkg, ":t") .. suffix
+    vim.fn.mkdir(dir, "p")
+    local output = vim.fn.system({ "odin", "build", pkg, "-debug", "-build-mode:" .. mode, "-out:" .. out })
+    if vim.v.shell_error ~= 0 then
+      vim.notify(output, vim.log.levels.ERROR)
+      return dap.ABORT
+    end
+    return out
+  end
+end
+
+dap.configurations.odin = {
+  {
+    name = "Launch (odin build -debug)",
+    type = "lldb",
+    request = "launch",
+    program = odin_build("exe", ""),
+    cwd = "${workspaceFolder}",
+    stopOnEntry = false,
+    args = {},
+  },
+  {
+    name = "Debug tests (-build-mode:test)",
+    type = "lldb",
+    request = "launch",
+    program = odin_build("test", "_test"),
+    cwd = "${workspaceFolder}",
+    stopOnEntry = false,
+    args = {},
+  },
+}
