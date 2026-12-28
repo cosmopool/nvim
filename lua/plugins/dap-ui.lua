@@ -53,13 +53,18 @@ local config = function()
   })
 
   dap.listeners.after.event_initialized["dapui_config"] = function()
-    dapui.open()
+    vim.defer_fn(function()
+      local ok, err = pcall(dapui.open)
+      if not ok then
+        vim.notify("DAP UI failed to open: " .. err, vim.log.levels.WARN)
+      end
+    end, 100)
   end
   dap.listeners.after.event_terminated["dapui_config"] = function()
-    dapui.close()
+    pcall(dapui.close)
   end
   dap.listeners.after.event_exited["dapui_config"] = function()
-    dapui.close()
+    pcall(dapui.close)
   end
 end
 
