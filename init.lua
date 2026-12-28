@@ -34,6 +34,19 @@ vim.fn.sign_define("DapBreakpointRejected", { text = "", texthl = "DapBreakpo
 vim.fn.sign_define("DapLogPoint", { text = "", texthl = "DapLogPoint", linehl = "DapLogPoint", numhl = "DapLogPoint" })
 vim.fn.sign_define("DapStopped", { text = "", texthl = "DapStopped", linehl = "DapStopped", numhl = "DapStopped" })
 
+-- DIAGNOSTICS ------------------------
+-- vim.diagnostic.config {
+--   virtual_text = false,
+--   signs = {
+--     text = {
+--       [vim.diagnostic.severity.ERROR] = "",
+--       [vim.diagnostic.severity.WARN] = "",
+--       [vim.diagnostic.severity.INFO] = "󰋼",
+--       [vim.diagnostic.severity.HINT] = "󰌵",
+--     },
+--   },
+-- }
+
 local lldb_dap_path = "/usr/bin/lldb-dap"
 if vim.loop.os_uname().sysname == "Darwin" then
   lldb_dap_path = "/Applications/Xcode.app/Contents/Developer/usr/bin/lldb-dap"
