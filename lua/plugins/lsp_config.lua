@@ -35,7 +35,10 @@ end
 return {
   "neovim/nvim-lspconfig",
   tag = "v2.14.0",
-  event = { "BufReadPost", "BufNewFile" },
+  -- Not on a buffer event: vim.lsp.enable() re-fires FileType, and inside
+  -- BufReadPost/BufNewFile that makes Neovim skip filetype detection for the
+  -- first file opened, which leaves it without highlighting or LSP.
+  lazy = false,
   dependencies = { "saghen/blink.cmp" },
   config = config,
 }
